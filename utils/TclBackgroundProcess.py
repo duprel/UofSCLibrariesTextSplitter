@@ -8,9 +8,7 @@ from PySide6.QtCore import (
   Slot
 )
 
-from scholar_commons_pdf import (
-  num_cover_pages_in_file,
-  rm_leading_pages,
+from seeklight import (
   check_status_of_file,
   process_file
 )
