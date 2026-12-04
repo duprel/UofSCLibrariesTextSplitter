@@ -153,34 +153,38 @@ class TclInputDirectoryWidget(QWidget):
     row_count = self.list_model.rowCount()
     check_input_status_enabled = False
     process_input_files_enabled = False
+    reload_input_files_enabled = False
 
     if not self.async_operations:
+      reload_input_files_enabled = True
 
       for row in range(row_count):
         index = self.list_model.index(row,0)
         item = self.list_model.data(index, Qt.UserRole + 1)
 
-        match item.status:
-          case TclInputStatus.UNCHECKED:
-            check_input_status_enabled = True
-          case TclInputStatus.CHECKED_KNOWN | TclInputStatus.MANUALLY_SET:
-            process_input_files_enabled = True
+        if item.canBeProcessed():
+          match item.status:
+            case TclInputStatus.UNCHECKED:
+              check_input_status_enabled = True
+            case TclInputStatus.CHECKED_KNOWN | TclInputStatus.MANUALLY_SET:
+              process_input_files_enabled = True
 
         if check_input_status_enabled and process_input_files_enabled:
           break
 
     self.check_input_status_button.setEnabled(check_input_status_enabled)
     self.process_input_files_button.setEnabled(process_input_files_enabled)
+    self.reload_input_files_button.setEnabled(reload_input_files_enabled)
         
   def checkStatusOfInputFiles(self):
     if not self.async_operations:
       #print("checkFilesForCoverPages")
       self.setAsyncOperations()
       self.progress_bar.setValue(0)
-      self.checkStatusOfInputFiles = TclCheckStatusOfInputFiles(self.list_model)
-      self.checkStatusOfInputFiles.progress.connect(self.showProgress)
-      self.checkStatusOfInputFiles.finished.connect(self.setStatusFor)
-      self.checkStatusOfInputFiles.processFiles()
+      self.checkStatuses = TclCheckStatusOfInputFiles(self.list_model)
+      self.checkStatuses.progress.connect(self.showProgress)
+      self.checkStatuses.finished.connect(self.setStatusFor)
+      self.checkStatuses.processFiles()
     #else:
     #  print("BLOCKED ==========================")
 

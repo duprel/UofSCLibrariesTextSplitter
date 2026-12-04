@@ -57,6 +57,9 @@ class TclInput:
   def statusContentIsKnown(self):
     pass
 
+  def canBeProcessed(self):
+    return True
+
   def statusContentCanBeProcessed(self):
     pass
 

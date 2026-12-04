@@ -25,6 +25,9 @@ class TclTextInput(TclInput):
   def statusContentKey(cls):
     return "num_pages"
 
+  def canBeProcessed(self):
+    return str(self.filename).endswith('.txt')
+
   def statusContentIsKnown(self):
     return (self.contents['num_pages'] != '0'
             and self.contents['num_pages'] != '?')
