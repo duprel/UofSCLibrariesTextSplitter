@@ -117,9 +117,9 @@ class TclTextInputDirectoryWidget(TclInputDirectoryWidget):
   LIST_MODEL_CLASS = TclTextInputDirectory
 #  SET_INPUT_STATUS_DIALOG_CLASS = TclTextNumPagesDialog
   CHECK_INPUTS_LABEL = "Check Files for Pages"
-  PROCESS_INPUTS_LABEL = "Remove Cover Pages"
+  PROCESS_INPUTS_LABEL = "Split Into Pages"
   RELOAD_INPUTS_LABEL = "Reload"
-  PROCESS_INPUT_LABEL = "Split Pages"
+  PROCESS_INPUT_LABEL = "Split Input Pages"
   CLEAR_INPUT_LABEL = "Reset Number Pages"
   SET_INPUT_LABEL = "Set Number Pages"
   VIEW_INPUT_LABEL = "View"
